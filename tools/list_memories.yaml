@@ -1,0 +1,32 @@
+identity:
+  name: memara_list_memories
+  author: memaraio
+  label:
+    en_US: List memories
+  description:
+    human:
+      en_US: List memories with pagination (GET /api/v1/dify/memories). limit max 100.
+    llm: >-
+      List memories: limit, offset, optional comma-separated tags, source filter,
+      min_importance (1–10).
+parameters:
+  - name: limit
+    type: number
+    required: false
+  - name: offset
+    type: number
+    required: false
+  - name: tags
+    type: string
+    required: false
+    human_description:
+      en_US: Comma-separated tags; sent as repeated tag query params.
+  - name: source
+    type: string
+    required: false
+  - name: min_importance
+    type: number
+    required: false
+extra:
+  python:
+    source: tools/list_memories.py

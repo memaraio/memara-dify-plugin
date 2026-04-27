@@ -1,0 +1,9 @@
+.git
+out
+*.difypkg
+.env
+.env.github
+__pycache__
+*.pyc
+.pytest_cache
+.DS_Store

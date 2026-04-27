@@ -1,0 +1,45 @@
+identity:
+  name: memara_create_memory
+  author: memaraio
+  label:
+    en_US: Create memory
+    zh_Hans: 创建记忆
+  description:
+    human:
+      en_US: Create a memory in the Memara space bound to your Dify API key (POST /api/v1/dify/memories).
+    llm: Creates a Memara memory with content, optional tags, category, importance, workflow_id, execution_id.
+parameters:
+  - name: content
+    type: string
+    required: true
+    label:
+      en_US: Content
+    human_description:
+      en_US: Memory text (max 50k characters on API).
+  - name: tags
+    type: string
+    required: false
+    label:
+      en_US: Tags
+    human_description:
+      en_US: Comma-separated tags (optional).
+  - name: category
+    type: string
+    required: false
+  - name: importance
+    type: number
+    required: false
+  - name: source
+    type: string
+    required: false
+    human_description:
+      en_US: Defaults to dify_workflow if omitted.
+  - name: workflow_id
+    type: string
+    required: false
+  - name: execution_id
+    type: string
+    required: false
+extra:
+  python:
+    source: tools/create_memory.py

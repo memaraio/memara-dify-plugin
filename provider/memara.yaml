@@ -1,0 +1,44 @@
+identity:
+  author: "memaraio"
+  name: "memara"
+  label:
+    en_US: "Memara"
+    zh_Hans: "Memara"
+    pt_BR: "Memara"
+    ja_JP: "Memara"
+  description:
+    en_US: "Memara long-term memory for Dify workflows and agents (REST via /api/v1/dify)."
+    zh_Hans: "面向 Dify 工作流与智能体的 Memara 长期记忆（/api/v1/dify）。"
+    pt_BR: "Memória Memara para fluxos e agentes Dify (REST /api/v1/dify)."
+    ja_JP: "Dify 向け Memara 長期記憶（/api/v1/dify）。"
+  icon: "icon.svg"
+
+credentials_schema:
+  - name: base_url
+    type: text-input
+    required: false
+    default: "https://api.memara.io"
+    placeholder:
+      en_US: "https://api.memara.io"
+    label:
+      en_US: "Memara API base URL"
+    help:
+      en_US: "Origin only (no /api/v1 path). Create a **Dify** integration in the Memara dashboard to obtain an sk_dify_* key."
+  - name: api_key
+    type: secret-input
+    required: true
+    label:
+      en_US: "Memara Dify API key"
+    help:
+      en_US: "Bearer token from Memara (starts with sk_dify_)."
+
+tools:
+  - tools/create_memory.yaml
+  - tools/search_memories.yaml
+  - tools/list_memories.yaml
+  - tools/get_memory.yaml
+  - tools/update_memory.yaml
+  - tools/delete_memory.yaml
+extra:
+  python:
+    source: provider/memara.py

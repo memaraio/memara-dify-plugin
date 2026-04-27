@@ -1,0 +1,39 @@
+identity:
+  name: memara_update_memory
+  author: memaraio
+  label:
+    en_US: Update memory
+  description:
+    human:
+      en_US: Update fields on an existing memory (PUT /api/v1/dify/memories/{id}).
+    llm: Partial update; only include fields to change.
+parameters:
+  - name: memory_id
+    type: string
+    required: true
+  - name: content
+    type: string
+    required: false
+  - name: tags
+    type: string
+    required: false
+    human_description:
+      en_US: Comma-separated tags (replaces list when provided).
+  - name: category
+    type: string
+    required: false
+  - name: importance
+    type: number
+    required: false
+  - name: source
+    type: string
+    required: false
+  - name: workflow_id
+    type: string
+    required: false
+  - name: execution_id
+    type: string
+    required: false
+extra:
+  python:
+    source: tools/update_memory.py

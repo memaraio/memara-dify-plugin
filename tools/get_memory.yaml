@@ -1,0 +1,16 @@
+identity:
+  name: memara_get_memory
+  author: memaraio
+  label:
+    en_US: Get memory
+  description:
+    human:
+      en_US: Fetch a single memory by ID (GET /api/v1/dify/memories/{id}).
+    llm: Retrieve one memory by Memara memory UUID.
+parameters:
+  - name: memory_id
+    type: string
+    required: true
+extra:
+  python:
+    source: tools/get_memory.py

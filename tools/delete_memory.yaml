@@ -1,0 +1,16 @@
+identity:
+  name: memara_delete_memory
+  author: memaraio
+  label:
+    en_US: Delete memory
+  description:
+    human:
+      en_US: Delete a memory by ID (DELETE /api/v1/dify/memories/{id}). Requires delete permission on the binding.
+    llm: Permanently removes a memory; requires can_delete on the Memara Dify integration.
+parameters:
+  - name: memory_id
+    type: string
+    required: true
+extra:
+  python:
+    source: tools/delete_memory.py

@@ -1,0 +1,11 @@
+{
+  "name": "memara-dify-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Official Memara tool plugin for Dify — long-term memory for workflows and agents",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/memaraio/memara-dify-plugin.git"
+  },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,35 @@
+version: 0.1.0
+type: plugin
+author: memaraio
+name: memara
+label:
+  en_US: Memara
+  ja_JP: Memara
+  zh_Hans: Memara
+  pt_BR: Memara
+description:
+  en_US: Give Dify agents durable long-term memory in Memara — create, semantic search, list, fetch, update, and delete memories with your Memara Dify API key (sk_dify_*).
+  ja_JP: Dify のエージェントに Memara の長期記憶を。専用 API キー（sk_dify_*）で作成・意味検索・一覧・取得・更新・削除。
+  zh_Hans: 让 Dify 智能体使用 Memara 长期记忆：用专用 API 密钥（sk_dify_*）创建、语义搜索、列表、获取、更新与删除记忆。
+  pt_BR: Memória de longo prazo Memara para agentes Dify — criar, busca semântica, listar, obter, atualizar e apagar com sua chave Dify da Memara (sk_dify_*).
+icon: icon.svg
+icon_dark: icon-dark.svg
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/memara.yaml
+meta:
+  version: 0.1.0
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: "0.15.0"
+created_at: 2026-04-27T12:00:00.000000000Z
+privacy: PRIVACY.md
+verified: false

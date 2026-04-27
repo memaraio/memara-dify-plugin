@@ -1,0 +1,27 @@
+identity:
+  name: memara_search_memories
+  author: memaraio
+  label:
+    en_US: Search memories
+  description:
+    human:
+      en_US: Semantic search in the bound Memara space (POST /api/v1/dify/search). Max 50 results.
+    llm: Search Memara memories by query string; optional limit (1–50), workflow_id, JSON filters string.
+parameters:
+  - name: query
+    type: string
+    required: true
+  - name: limit
+    type: number
+    required: false
+  - name: workflow_id
+    type: string
+    required: false
+  - name: filters_json
+    type: string
+    required: false
+    human_description:
+      en_US: Optional JSON object for filters (same shape as Memara API filters dict).
+extra:
+  python:
+    source: tools/search_memories.py

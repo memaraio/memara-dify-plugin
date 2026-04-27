@@ -6,7 +6,7 @@ import os
 from typing import Any, Mapping, MutableMapping
 import httpx
 
-PLUGIN_VERSION = os.environ.get("MEMARA_DIFY_PLUGIN_VERSION", "0.1.0")
+PLUGIN_VERSION = os.environ.get("MEMARA_DIFY_PLUGIN_VERSION", "0.1.1")
 
 
 def user_agent() -> str:

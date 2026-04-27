@@ -402,14 +402,15 @@ marketplace_push() {
 	local name version branch
 	name="$(read_manifest_field name)"
 	version="$(read_manifest_field version)"
-	branch="bump-${name}-plugin-${version}"
+	# bump-<manifest-name>-<semver> (avoid "…-plugin-…" when manifest name already ends with -plugin)
+	branch="bump-${name}-${version}"
 	log "Staging ${name}-${version}.difypkg and pushing branch ${branch}..."
 	dc exec -T \
 		-e "PLUGIN_NAME=${name}" \
 		-e "PLUGIN_VERSION=${version}" \
 		-e "BRANCH=${branch}" \
 		memara-dify-dev sh -ec "$(cat <<'EOS'
-set -euo pipefail
+set -eu
 unset GITHUB_TOKEN
 export GIT_TERMINAL_PROMPT=0
 if [ ! -f /app/.env.github ] || [ ! -s /app/.env.github ]; then
@@ -621,7 +622,7 @@ Secrets:
                                  publish-release (create release + upload .difypkg). Never commit.
 
 Upstream PR:
-  After marketplace-push, open a PR from branch bump-<name>-plugin-<version> on memaraio/dify-plugins
+  After marketplace-push, open a PR from branch bump-<manifest-name>-<version> on memaraio/dify-plugins
   to langgenius/dify-plugins (see MAINTAINER.md).
 EOF
 }

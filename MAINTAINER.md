@@ -6,8 +6,15 @@ This document is for **Memara staff** and contributors who ship the plugin from 
 
 | Repo | Role |
 |------|------|
-| [memaraio/memara-dify-plugin](https://github.com/memaraio/memara-dify-plugin) | Public **source mirror** and **GitHub Releases** (includes `.difypkg` assets from `publish-release`). |
-| [memaraio/dify-plugins](https://github.com/memaraio/dify-plugins) | **Fork** of `langgenius/dify-plugins`; bump branches hold `.difypkg` for marketplace PRs. |
+| [memaraio/memara-dify-plugin](https://github.com/memaraio/memara-dify-plugin) | Public **source mirror** + **GitHub Releases** (release **assets** are `.difypkg` binaries; **no** `.difypkg` is committed on `main` — `github-sync` excludes `out/` and `*.difypkg`). |
+| [memaraio/dify-plugins](https://github.com/memaraio/dify-plugins) | **Fork** of `langgenius/dify-plugins`. **`marketplace-push`** commits the built `.difypkg` under `memaraio/<manifest name>/` on branch `bump-<name>-<version>` — **that** branch is what you PR into upstream; reviewers need the package **in that PR**, not in the source repo. |
+
+### Where the `.difypkg` must appear
+
+1. **Dify marketplace submission:** the file **`memaraio/<plugin-name>/<plugin-name>-<version>.difypkg`** on your **`memaraio/dify-plugins`** bump branch (created by `./scripts/docker-dify.sh marketplace-push`). This is the artifact [Dify’s marketplace flow](https://docs.dify.ai/en/develop-plugin/publishing/marketplace-listing/release-to-dify-marketplace) expects in the PR to `langgenius/dify-plugins`.
+2. **Optional install path:** GitHub Release on `memara-dify-plugin` (from `publish-release`) also attaches the same build for “install from file” without waiting on marketplace merge.
+
+We are **not** skipping the package for the marketplace: it is only **not** checked into the **source** tree, by design.
 
 ## Version source of truth
 
@@ -30,7 +37,7 @@ Mismatch fails `./scripts/docker-dify.sh verify` and `pack`.
 | `scripts/docker-dify.sh` | Verify, pack, PAT checks, `github-sync`, `github-tag`, fork sync, `marketplace-push`, `publish-release`. |
 | `scripts/read_github_pat.py` | Parses `.env.github` (same rules as `memara-n8n-node`). |
 | `scripts/package_json.py` | Reads `owner_repo` / `version` from `package.json` for shell scripts. |
-| `out/` | Generated `memara-<version>.difypkg` (gitignored). |
+| `out/` | Generated `<manifest name>-<version>.difypkg` (gitignored; `name` from `manifest.yaml`). |
 
 ## Prerequisites
 
@@ -56,7 +63,7 @@ From **`packages/memara-dify-plugin/`**:
 ```bash
 ./scripts/docker-dify.sh help
 ./scripts/docker-dify.sh verify
-./scripts/docker-dify.sh pack                              # ./out/memara-<version>.difypkg
+./scripts/docker-dify.sh pack                              # ./out/<name>-<version>.difypkg
 ./scripts/docker-dify.sh github-verify-pat
 ./scripts/docker-dify.sh github-sync          # mirror /app → public repo main
 ./scripts/docker-dify.sh github-tag           # push v<version> if missing
@@ -76,7 +83,7 @@ From **`packages/memara-dify-plugin/`**:
 
 After `./scripts/docker-dify.sh marketplace-push` (or `publish-release`):
 
-1. Open a **pull request** from branch `bump-memara-plugin-<version>` on **`memaraio/dify-plugins`** into **`langgenius/dify-plugins`** `main`, using the [official PR template](https://github.com/langgenius/dify-plugins).
+1. Open a **pull request** from branch `bump-<manifest-name>-<version>` (e.g. `bump-memara-dify-plugin-0.1.1`) on **`memaraio/dify-plugins`** into **`langgenius/dify-plugins`** `main`, using the [official PR template](https://github.com/langgenius/dify-plugins). Copy the submission body from [MARKETPLACE_SUBMISSION.md](MARKETPLACE_SUBMISSION.md) into the PR description as required.
 2. Meet Dify [contributor](https://docs.dify.ai/en/develop-plugin/publishing/standards/contributor-covenant-code-of-conduct) and [privacy](https://docs.dify.ai/en/develop-plugin/publishing/standards/privacy-protection-guidelines) expectations.
 3. Product privacy: `PRIVACY.md` + [https://memara.io/legal](https://memara.io/legal) — update `PRIVACY.md` when tool behavior or data flows change.
 

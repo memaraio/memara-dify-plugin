@@ -21,6 +21,8 @@ Maintainers: development, marketplace PRs, and release automation are documented
 
 **From a release package**: open [github.com/memaraio/memara-dify-plugin/releases](https://github.com/memaraio/memara-dify-plugin/releases), download the `.difypkg` for your version, then in Dify use **Plugins → Install from package file** (wording may vary slightly by Dify version).
 
+Registry / marketplace updates ship a versioned `.difypkg` inside the PR to [langgenius/dify-plugins](https://github.com/langgenius/dify-plugins) (not as a file on this repo’s `main`); see [MAINTAINER.md](MAINTAINER.md).
+
 ## Configure the Memara tool provider
 
 In Dify, open the Memara provider settings and set:

@@ -187,7 +187,43 @@ for repo in memaraio/dify-plugins "${MEMARA_SOURCE_REPO}"; do
     fi
     exit 1
   fi
-  echo "OK: PAT can access https://github.com/${repo}"
+  # GET /repos succeeds with read-only access; git push needs Contents write (permissions.push).
+  if ! python3 - "${repo}" <<'PY'
+import json, sys
+
+repo = sys.argv[1]
+with open("/tmp/gh-repo.json", encoding="utf-8") as f:
+    data = json.load(f)
+perms = data.get("permissions")
+if perms is None:
+    print(
+        f"WARNING: GitHub did not return permissions for {repo}; "
+        "cannot preflight git push. If push fails with 403, grant Contents: Read and write "
+        "and authorize SAML SSO for this token on org memaraio.",
+        file=sys.stderr,
+    )
+    sys.exit(0)
+if not perms.get("push"):
+    print(
+        f"ERROR: PAT cannot push to https://github.com/{repo} (REST permissions.push is false).",
+        file=sys.stderr,
+    )
+    print(
+        "Fine-grained token: add this repo with Repository permissions → Contents: Read and write "
+        "(Read-only is not enough for github-sync / marketplace-push).",
+        file=sys.stderr,
+    )
+    print(
+        "If memaraio uses SAML SSO: GitHub → Settings → Developer settings → your token → "
+        "Configure SSO → Authorize for memaraio.",
+        file=sys.stderr,
+    )
+    sys.exit(1)
+print(f"OK: PAT can push to https://github.com/{repo}")
+PY
+  then
+    exit 1
+  fi
 done
 EOS
 )"
@@ -596,7 +632,7 @@ Usage: $0 <command>
 Commands:
   verify               dify version + manifest keys + package.json version alignment
   pack                 Build .difypkg into ./out/ (from manifest name + version)
-  github-verify-pat    PAT can GET memaraio/dify-plugins and repository.url from package.json
+  github-verify-pat    PAT can GET repos and must have REST permissions.push (Contents write) for sync
   github-sync          Mirror /app (excluding secrets/build artifacts) to public repo main
   github-sync --yes    Skip confirmation (or MEMARA_GITHUB_SKIP_CONFIRM=1)
   github-tag           Push annotated tag v<package.json version> if missing on origin

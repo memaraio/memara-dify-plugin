@@ -50,6 +50,8 @@ Mismatch fails `./scripts/docker-dify.sh verify` and `pack`.
 
 Fine-grained tokens: add both repositories to the token with the permissions above.
 
+If **`github-verify-pat`** passes but **`github-sync`** / **`publish-release`** fails with **403 Permission denied** when pushing: the PAT often has **Contents: Read** only—set **Contents: Read and write** on both repos. If **memaraio** uses **SAML SSO**, open GitHub → **Settings** → **Developer settings** → your fine-grained token → **Configure SSO** → **Authorize** for **memaraio**. Run **`./scripts/docker-dify.sh github-verify-pat`** again; it now checks REST **`permissions.push`** so read-only tokens fail early.
+
 ## One-time: fork and upstream
 
 1. Fork `https://github.com/langgenius/dify-plugins` → **`memaraio/dify-plugins`**.
@@ -61,6 +63,9 @@ Fine-grained tokens: add both repositories to the token with the permissions abo
 From **`packages/memara-dify-plugin/`**:
 
 ```bash
+# Optional: clone official Dify next to the monorepo and docker compose up -d (see SELF_HOSTED_DIFY.md)
+bash ./scripts/bootstrap-self-hosted-dify.sh
+
 ./scripts/docker-dify.sh help
 ./scripts/docker-dify.sh verify
 ./scripts/docker-dify.sh pack                              # ./out/<name>-<version>.difypkg
@@ -83,7 +88,7 @@ From **`packages/memara-dify-plugin/`**:
 
 After `./scripts/docker-dify.sh marketplace-push` (or `publish-release`):
 
-1. Open a **pull request** from branch `bump-<manifest-name>-<version>` (e.g. `bump-memara-dify-plugin-0.1.1`) on **`memaraio/dify-plugins`** into **`langgenius/dify-plugins`** `main`, using the [official PR template](https://github.com/langgenius/dify-plugins). Copy the submission body from [MARKETPLACE_SUBMISSION.md](MARKETPLACE_SUBMISSION.md) into the PR description as required.
+1. Open a **pull request** from branch `bump-<manifest-name>-<version>` (e.g. `bump-memara-dify-plugin-0.1.5`) on **`memaraio/dify-plugins`** into **`langgenius/dify-plugins`** `main`, using the [official PR template](https://github.com/langgenius/dify-plugins). Copy the submission body from [MARKETPLACE_SUBMISSION.md](MARKETPLACE_SUBMISSION.md) into the PR description as required.
 2. Meet Dify [contributor](https://docs.dify.ai/en/develop-plugin/publishing/standards/contributor-covenant-code-of-conduct) and [privacy](https://docs.dify.ai/en/develop-plugin/publishing/standards/privacy-protection-guidelines) expectations.
 3. Product privacy: `PRIVACY.md` + [https://memara.io/legal](https://memara.io/legal) — update `PRIVACY.md` when tool behavior or data flows change.
 

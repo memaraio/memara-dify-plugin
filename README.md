@@ -21,6 +21,8 @@ Maintainers: development, marketplace PRs, and release automation are documented
 
 **From a release package**: open [github.com/memaraio/memara-dify-plugin/releases](https://github.com/memaraio/memara-dify-plugin/releases), download the `.difypkg` for your version, then in Dify use **Plugins → Install from package file** (wording may vary slightly by Dify version).
 
+**Self-hosted Dify**: run your own Dify stack and install Memara from a local `.difypkg` (bypasses Cloud marketplace issues). See [SELF_HOSTED_DIFY.md](SELF_HOSTED_DIFY.md) for a bootstrap script, manual deploy links, Memara install steps, and optional remote debug against your `plugin_daemon`.
+
 Registry / marketplace updates ship a versioned `.difypkg` inside the PR to [langgenius/dify-plugins](https://github.com/langgenius/dify-plugins) (not as a file on this repo’s `main`); see [MAINTAINER.md](MAINTAINER.md).
 
 ## Configure the Memara tool provider
@@ -62,5 +64,7 @@ To refresh on a timer, add a **Schedule** (or interval) trigger in your workflow
 
 ## References
 
+- [Self-hosted Dify + Memara](SELF_HOSTED_DIFY.md)
 - [Dify tool plugins](https://docs.dify.ai/en/develop-plugin/dev-guides-and-walkthroughs/tool-plugin)
 - [Install a plugin from file](https://docs.dify.ai/en/develop-plugin/publishing/marketplace-listing/release-by-file)
+- [Dify Docker Compose quick start](https://docs.dify.ai/en/self-host/quick-start/docker-compose)

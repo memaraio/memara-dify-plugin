@@ -1,15 +1,17 @@
+description:
+  human:
+    en_US: Create a memory in the Memara space bound to your Dify API key (POST /api/v1/dify/memories).
+    zh_Hans: 在绑定到 Dify API 密钥的 Memara 空间中创建记忆（POST /api/v1/dify/memories）。
+  llm: Creates a Memara memory with content, optional tags, category, importance, workflow_id, execution_id.
 identity:
   name: memara_create_memory
   author: memaraio
   label:
     en_US: Create memory
     zh_Hans: 创建记忆
-  description:
-    human:
-      en_US: Create a memory in the Memara space bound to your Dify API key (POST /api/v1/dify/memories).
-    llm: Creates a Memara memory with content, optional tags, category, importance, workflow_id, execution_id.
 parameters:
   - name: content
+    form: llm
     type: string
     required: true
     label:
@@ -17,6 +19,7 @@ parameters:
     human_description:
       en_US: Memory text (max 50k characters on API).
   - name: tags
+    form: llm
     type: string
     required: false
     label:
@@ -24,22 +27,45 @@ parameters:
     human_description:
       en_US: Comma-separated tags (optional).
   - name: category
+    form: llm
     type: string
     required: false
+    label:
+      en_US: Category
+    human_description:
+      en_US: Optional category string for the memory.
   - name: importance
+    form: llm
     type: number
     required: false
-  - name: source
-    type: string
-    required: false
+    label:
+      en_US: Importance
     human_description:
-      en_US: Defaults to dify_workflow if omitted.
+      en_US: Optional importance score (numeric).
+  - name: source
+    form: llm
+    type: string
+    required: false
+    label:
+      en_US: Source
+    human_description:
+      en_US: Optional source label; defaults to dify_workflow if omitted.
   - name: workflow_id
+    form: llm
     type: string
     required: false
+    label:
+      en_US: Workflow ID
+    human_description:
+      en_US: Optional Dify workflow identifier to associate with the memory.
   - name: execution_id
+    form: llm
     type: string
     required: false
+    label:
+      en_US: Execution ID
+    human_description:
+      en_US: Optional workflow execution identifier to associate with the memory.
 extra:
   python:
     source: tools/create_memory.py

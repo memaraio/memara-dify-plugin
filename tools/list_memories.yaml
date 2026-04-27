@@ -1,32 +1,56 @@
+description:
+  human:
+    en_US: List memories with pagination (GET /api/v1/dify/memories). limit max 100.
+    zh_Hans: 分页列出记忆（GET /api/v1/dify/memories）。limit 最大 100。
+  llm: >-
+    List memories: limit, offset, optional comma-separated tags, source filter,
+    min_importance (1–10).
 identity:
   name: memara_list_memories
   author: memaraio
   label:
     en_US: List memories
-  description:
-    human:
-      en_US: List memories with pagination (GET /api/v1/dify/memories). limit max 100.
-    llm: >-
-      List memories: limit, offset, optional comma-separated tags, source filter,
-      min_importance (1–10).
 parameters:
   - name: limit
+    form: llm
     type: number
     required: false
+    label:
+      en_US: Limit
+    human_description:
+      en_US: Page size (max 100 per Memara API).
   - name: offset
+    form: llm
     type: number
     required: false
+    label:
+      en_US: Offset
+    human_description:
+      en_US: Pagination offset from the start of the result set.
   - name: tags
+    form: llm
     type: string
     required: false
+    label:
+      en_US: Tags
     human_description:
       en_US: Comma-separated tags; sent as repeated tag query params.
   - name: source
+    form: llm
     type: string
     required: false
+    label:
+      en_US: Source
+    human_description:
+      en_US: Optional filter by source label.
   - name: min_importance
+    form: llm
     type: number
     required: false
+    label:
+      en_US: Min importance
+    human_description:
+      en_US: Optional minimum importance (1–10).
 extra:
   python:
     source: tools/list_memories.py

@@ -1,25 +1,44 @@
+description:
+  human:
+    en_US: Semantic search in the bound Memara space (POST /api/v1/dify/search). Max 50 results.
+    zh_Hans: 在绑定的 Memara 空间中进行语义搜索（POST /api/v1/dify/search）。最多 50 条结果。
+  llm: Search Memara memories by query string; optional limit (1–50), workflow_id, JSON filters string.
 identity:
   name: memara_search_memories
   author: memaraio
   label:
     en_US: Search memories
-  description:
-    human:
-      en_US: Semantic search in the bound Memara space (POST /api/v1/dify/search). Max 50 results.
-    llm: Search Memara memories by query string; optional limit (1–50), workflow_id, JSON filters string.
 parameters:
   - name: query
+    form: llm
     type: string
     required: true
+    label:
+      en_US: Query
+    human_description:
+      en_US: Natural-language search string for semantic search against memories.
   - name: limit
+    form: llm
     type: number
     required: false
+    label:
+      en_US: Limit
+    human_description:
+      en_US: Max number of results (1–50); omit for API default.
   - name: workflow_id
+    form: llm
     type: string
     required: false
+    label:
+      en_US: Workflow ID
+    human_description:
+      en_US: Optional filter to memories tied to this workflow id.
   - name: filters_json
+    form: llm
     type: string
     required: false
+    label:
+      en_US: Filters (JSON)
     human_description:
       en_US: Optional JSON object for filters (same shape as Memara API filters dict).
 extra:

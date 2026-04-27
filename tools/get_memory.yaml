@@ -1,16 +1,22 @@
+description:
+  human:
+    en_US: Fetch a single memory by ID (GET /api/v1/dify/memories/{id}).
+    zh_Hans: 按 ID 获取单条记忆（GET /api/v1/dify/memories/{id}）。
+  llm: Retrieve one memory by Memara memory UUID.
 identity:
   name: memara_get_memory
   author: memaraio
   label:
     en_US: Get memory
-  description:
-    human:
-      en_US: Fetch a single memory by ID (GET /api/v1/dify/memories/{id}).
-    llm: Retrieve one memory by Memara memory UUID.
 parameters:
   - name: memory_id
+    form: llm
     type: string
     required: true
+    label:
+      en_US: Memory ID
+    human_description:
+      en_US: Memara memory UUID returned from create or list operations.
 extra:
   python:
     source: tools/get_memory.py

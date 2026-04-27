@@ -1,39 +1,78 @@
+description:
+  human:
+    en_US: Update fields on an existing memory (PUT /api/v1/dify/memories/{id}).
+    zh_Hans: 更新已有记忆的字段（PUT /api/v1/dify/memories/{id}）。
+  llm: Partial update; only include fields to change.
 identity:
   name: memara_update_memory
   author: memaraio
   label:
     en_US: Update memory
-  description:
-    human:
-      en_US: Update fields on an existing memory (PUT /api/v1/dify/memories/{id}).
-    llm: Partial update; only include fields to change.
 parameters:
   - name: memory_id
+    form: llm
     type: string
     required: true
+    label:
+      en_US: Memory ID
+    human_description:
+      en_US: Memara memory UUID to update.
   - name: content
+    form: llm
     type: string
     required: false
+    label:
+      en_US: Content
+    human_description:
+      en_US: New memory body text when updating content.
   - name: tags
+    form: llm
     type: string
     required: false
+    label:
+      en_US: Tags
     human_description:
       en_US: Comma-separated tags (replaces list when provided).
   - name: category
+    form: llm
     type: string
     required: false
+    label:
+      en_US: Category
+    human_description:
+      en_US: Optional new category string.
   - name: importance
+    form: llm
     type: number
     required: false
+    label:
+      en_US: Importance
+    human_description:
+      en_US: Optional new importance score.
   - name: source
+    form: llm
     type: string
     required: false
+    label:
+      en_US: Source
+    human_description:
+      en_US: Optional new source label.
   - name: workflow_id
+    form: llm
     type: string
     required: false
+    label:
+      en_US: Workflow ID
+    human_description:
+      en_US: Optional workflow id to set on the memory.
   - name: execution_id
+    form: llm
     type: string
     required: false
+    label:
+      en_US: Execution ID
+    human_description:
+      en_US: Optional execution id to set on the memory.
 extra:
   python:
     source: tools/update_memory.py

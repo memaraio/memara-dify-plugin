@@ -1,6 +1,6 @@
 # Dify marketplace PR — submission form
 
-Prefilled for **Memara** (`memara-dify-plugin` id) **v0.1.1**. Copy into your PR to [langgenius/dify-plugins](https://github.com/langgenius/dify-plugins).  
+Prefilled for **Memara** (`memara-dify-plugin` id) **v0.1.5**. Copy into your PR to [langgenius/dify-plugins](https://github.com/langgenius/dify-plugins).  
 If this is the **first** marketplace submission for this plugin id, swap the checks in **§2**.
 
 ---
@@ -20,9 +20,9 @@ If this is the **first** marketplace submission for this plugin id, swap the che
 
 ## 3. Description
 
-This PR updates the **Memara** official **tool** plugin for Dify to **v0.1.1** (plugin id `memara-dify-plugin`; aligns marketplace path with source repo). **Memara** is long-term memory for AI: workflows and agents can **create**, **semantic search**, **list**, **get**, **update**, and **delete** memories via Memara’s HTTP API (`/api/v1/dify`), using a Memara **Dify integration** API key (`sk_dify_*`). Users set Memara **API base URL** (origin only, e.g. `https://api.memara.io`) and **API key** in the provider; saving validates with `GET /api/v1/dify/integration/info`.
+This PR updates the **Memara** official **tool** plugin for Dify to **v0.1.5** (plugin id `memara-dify-plugin`; aligns marketplace path with source repo). **Memara** is long-term memory for AI: workflows and agents can **create**, **semantic search**, **list**, **get**, **update**, and **delete** memories via Memara’s HTTP API (`/api/v1/dify`), using a Memara **Dify integration** API key (`sk_dify_*`). Users set Memara **API base URL** (origin only, e.g. `https://api.memara.io`) and **API key** in the provider; saving validates with `GET /api/v1/dify/integration/info`.
 
-**Artifact:** `memaraio/memara-dify-plugin/memara-dify-plugin-0.1.1.difypkg` on this branch.
+**Artifact:** `memaraio/memara-dify-plugin/memara-dify-plugin-0.1.5.difypkg` on this branch.
 
 **Source & user docs:** https://github.com/memaraio/memara-dify-plugin
 

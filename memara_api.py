@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import os
-from typing import Any, Mapping, MutableMapping
+from collections.abc import Mapping as MappingABC
+from typing import Any, Mapping
 import httpx
 
-PLUGIN_VERSION = os.environ.get("MEMARA_DIFY_PLUGIN_VERSION", "0.1.1")
+PLUGIN_VERSION = os.environ.get("MEMARA_DIFY_PLUGIN_VERSION", "0.1.5")
 
 
 def user_agent() -> str:
@@ -134,10 +135,12 @@ def error_payload(exc: BaseException) -> dict[str, Any]:
     return {"error": str(exc)}
 
 
-def tool_credentials(runtime: Any) -> MutableMapping[str, Any]:
+def tool_credentials(runtime: Any) -> dict[str, Any]:
     """Best-effort access to provider credentials on Tool runtime."""
     creds = getattr(runtime, "credentials", None)
-    if isinstance(creds, dict):
-        return creds
+    if creds is None:
+        return {}
+    if isinstance(creds, MappingABC):
+        return dict(creds)
     return {}
 
